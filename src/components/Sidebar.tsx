@@ -93,7 +93,7 @@ export const Sidebar: React.FC = () => {
   const isCari = !subPage && (tab === 'cari' || tab === 'search');
 
   const content = (
-    <aside className="nx-sidebar flex flex-col h-full w-[264px] bg-[var(--nx-surface)] border-r border-[var(--nx-border)] select-none">
+    <aside className="nx-sidebar flex flex-col h-full w-full min-w-0 bg-[var(--nx-surface)] border-r border-[var(--nx-border)] select-none">
       {/* Header + Account Status + Combined Storage + 4-Icon Main Tab Grid */}
       <div className="p-4 border-b border-[var(--nx-border)] bg-[var(--nx-surface-variant)]/40 shrink-0">
         <div className="flex items-center justify-between gap-2">
@@ -216,8 +216,8 @@ export const Sidebar: React.FC = () => {
         </div>
       </div>
 
-      {/* Scrollable Navigation with Generous Bottom Padding (pb-24) */}
-      <nav className="flex-1 overflow-y-auto px-2.5 pt-3 pb-24 space-y-4">
+      {/* Scrollable navigation: keep this area independent from the pinned settings action. */}
+      <nav className="nx-sidebar-nav flex-1 min-h-0 overflow-y-auto px-2.5 pt-3 pb-3 space-y-4">
         <div>
           <div className="px-3 pb-1 text-[11px] font-semibold text-[var(--nx-muted)]">
             Navigasi Utama
@@ -480,17 +480,27 @@ export const Sidebar: React.FC = () => {
               <Terminal className="w-4 h-4 shrink-0" />
               <span className="flex-1 truncate">Panel Debug</span>
             </button>
-            <button
-              type="button"
-              onClick={() => goTab('settings')}
-              className={navItemClass(!subPage && tab === 'settings')}
-            >
-              <Settings className="w-4 h-4 shrink-0" />
-              <span className="flex-1 truncate">Pengaturan (7 Kategori)</span>
-            </button>
           </div>
         </div>
       </nav>
+
+      {/* Pinned settings entry: always visible even when the navigation list is scrolled. */}
+      <div className="nx-sidebar-footer shrink-0 border-t border-[var(--nx-border)] p-3">
+        <button
+          type="button"
+          onClick={() => goTab('settings')}
+          aria-current={!subPage && tab === 'settings' ? 'page' : undefined}
+          className={`w-full min-h-[46px] flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-semibold transition-colors ${
+            !subPage && tab === 'settings'
+              ? 'bg-[var(--nx-primary-container)] text-[var(--nx-on-primary-container)]'
+              : 'bg-[var(--nx-surface-2)] text-[var(--nx-text)] hover:bg-[var(--nx-surface-variant)]'
+          }`}
+        >
+          <Settings className="w-4 h-4 shrink-0" />
+          <span className="flex-1 truncate">Pengaturan aplikasi</span>
+          <span className="text-[10px] text-[var(--nx-muted)]">7 kategori</span>
+        </button>
+      </div>
     </aside>
   );
 
@@ -501,12 +511,22 @@ export const Sidebar: React.FC = () => {
       </div>
 
       {drawerOpen && (
-        <div className="nx-sidebar-drawer fixed inset-0 z-[1000] lg:hidden flex">
-          <div
-            className="nx-sidebar-drawer-backdrop fixed inset-0 bg-black/50"
+        <div className="nx-sidebar-drawer fixed inset-0 lg:hidden" role="presentation">
+          <button
+            type="button"
+            className="nx-sidebar-drawer-backdrop absolute inset-0"
             onClick={() => setDrawerOpen(false)}
+            aria-label="Tutup navigasi"
+            tabIndex={-1}
           />
-          <div className="relative z-10 h-full max-w-[84vw]">{content}</div>
+          <div
+            className="nx-sidebar-drawer-panel relative z-10 h-full w-[min(84vw,320px)] max-w-full shrink-0"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigasi Nexora Cloud"
+          >
+            {content}
+          </div>
         </div>
       )}
     </>

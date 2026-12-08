@@ -736,11 +736,18 @@ export const TopBar: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-1.5 border-t border-[var(--nx-border)] pt-2">
-                <button type="button" onClick={() => { setPlusDropdownOpen(false); openPage('transfer'); }} className="min-h-[38px] rounded-xl border border-[var(--nx-border)] bg-[var(--nx-surface-2)] px-2 text-[11px] font-semibold text-[var(--nx-text)] inline-flex items-center justify-center gap-1.5"><ArrowUpDown className="w-3.5 h-3.5" /> Transfer</button>
-                <button type="button" onClick={() => { setPlusDropdownOpen(false); openPage('duplicates'); }} className="min-h-[38px] rounded-xl border border-[var(--nx-border)] bg-[var(--nx-surface-2)] px-2 text-[11px] font-semibold text-[var(--nx-text)] inline-flex items-center justify-center gap-1.5"><CheckSquare className="w-3.5 h-3.5" /> Duplikat SHA-256</button>
-                <button type="button" onClick={() => { setPlusDropdownOpen(false); openPage('tgconfig'); }} className="min-h-[38px] rounded-xl border border-[var(--nx-border)] bg-[var(--nx-surface-2)] px-2 text-[11px] font-semibold text-[var(--nx-text)] inline-flex items-center justify-center gap-1.5"><Settings className="w-3.5 h-3.5" /> Telegram API</button>
-                <button type="button" onClick={() => { setPlusDropdownOpen(false); openPage('multicloud'); }} className="min-h-[38px] rounded-xl border border-[var(--nx-border)] bg-[var(--nx-surface-2)] px-2 text-[11px] font-semibold text-[var(--nx-text)] inline-flex items-center justify-center gap-1.5"><Cloud className="w-3.5 h-3.5" /> Cloud API</button>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 border-t border-[var(--nx-border)] pt-2">
+                <button type="button" onClick={() => { setPlusDropdownOpen(false); openPage('transfer'); }} className="min-h-[40px] rounded-xl border border-[var(--nx-border)] bg-[var(--nx-surface-2)] px-2 text-[11px] font-semibold text-[var(--nx-text)] inline-flex items-center justify-center gap-1.5"><ArrowUpDown className="w-3.5 h-3.5" /> Transfer</button>
+                <button type="button" onClick={() => { setPlusDropdownOpen(false); openPage('duplicates'); }} className="min-h-[40px] rounded-xl border border-[var(--nx-border)] bg-[var(--nx-surface-2)] px-2 text-[11px] font-semibold text-[var(--nx-text)] inline-flex items-center justify-center gap-1.5"><CheckSquare className="w-3.5 h-3.5" /> Duplikat SHA-256</button>
+                <button type="button" onClick={() => { setPlusDropdownOpen(false); openPage('tgconfig'); }} className="min-h-[40px] rounded-xl border border-[var(--nx-border)] bg-[var(--nx-surface-2)] px-2 text-[11px] font-semibold text-[var(--nx-text)] inline-flex items-center justify-center gap-1.5"><Settings className="w-3.5 h-3.5" /> Telegram API</button>
+                <button type="button" onClick={() => { setPlusDropdownOpen(false); openPage('multicloud'); }} className="min-h-[40px] rounded-xl border border-[var(--nx-border)] bg-[var(--nx-surface-2)] px-2 text-[11px] font-semibold text-[var(--nx-text)] inline-flex items-center justify-center gap-1.5"><Cloud className="w-3.5 h-3.5" /> Cloud API</button>
+                <button
+                  type="button"
+                  onClick={() => { closeAllPages(); setTab('settings'); setPlusDropdownOpen(false); }}
+                  className="min-h-[40px] rounded-xl border border-[var(--nx-primary)]/40 bg-[var(--nx-primary-container)] px-2 text-[11px] font-bold text-[var(--nx-on-primary-container)] inline-flex items-center justify-center gap-1.5"
+                >
+                  <Settings className="w-3.5 h-3.5" /> Pengaturan
+                </button>
               </div>
             </div>
           </>,

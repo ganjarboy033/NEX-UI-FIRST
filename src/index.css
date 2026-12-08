@@ -836,13 +836,72 @@ html[data-nx-platform='android'] .nx-page-enter {
   backdrop-filter: none;
 }
 
-/* The mobile drawer must always cover the floating navigation pill. */
+/* Mobile drawer layering: scrim stays BEHIND the panel, never above its controls. */
 .nx-sidebar-drawer {
   z-index: 1000 !important;
+  display: flex;
+  align-items: stretch;
+  isolation: isolate;
+  pointer-events: auto;
 }
 
 .nx-sidebar-drawer-backdrop {
-  z-index: 999 !important;
+  z-index: 0 !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.36);
+  cursor: default;
+  touch-action: manipulation;
+}
+
+.nx-sidebar-drawer-panel {
+  z-index: 1 !important;
+  width: min(84vw, 320px);
+  max-width: 100%;
+  height: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  box-shadow: 18px 0 48px -28px rgba(0, 0, 0, 0.72);
+}
+
+.nx-sidebar-drawer-panel .nx-sidebar {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--nx-hairline);
+  box-shadow: none;
+}
+
+.nx-sidebar-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  pointer-events: auto;
+  scrollbar-gutter: stable;
+}
+
+.nx-sidebar-nav button,
+.nx-sidebar-footer button {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.nx-sidebar-footer {
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  background: var(--nx-surface-1);
 }
 
 /* Library page: album collection is the primary landing surface. */
